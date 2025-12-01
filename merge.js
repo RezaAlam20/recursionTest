@@ -19,7 +19,25 @@ function merge(arr1, arr2) {
   return merged;
 }
 
-let test = merge([1, 2, 4], [5, 7, 9]);
-console.log(test);
-
-function mergeSort(arr1, arr2) {}
+function mergeSort(array) {
+  if (array.length <= 1) {
+    return array;
+  }
+  let i = 0;
+  let j = array.length - 1;
+  let mid = Math.floor((i + j) / 2);
+  let leftArr = [];
+  let rightArr = [];
+  let leftMerged;
+  let rightMerged;
+  for (let k = i; k <= mid; k++) {
+    leftArr.push(array[k]);
+  }
+  for (let m = mid + 1; m <= j; m++) {
+    rightArr.push(array[m]);
+  }
+  leftMerged = mergeSort(leftArr);
+  rightMerged = mergeSort(rightArr);
+  return merge(leftMerged, rightMerged);
+}
+console.log(mergeSort([3, 2, 1, 13, 8, 5, 0, 1]));
